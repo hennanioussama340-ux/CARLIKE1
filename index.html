@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-black">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARLIKE - Premium PPF Cloud Software</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Orbitron -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&family=Orbitron:wght=500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        // High-fidelity fallback vector logo handler
+        // Runs immediately to hide broken images and show crisp inline SVGs
+        window.useFallbackLogo = function(img) {
+            img.style.display = 'none'; // Hide the ugly browser broken image icon and text
+            const fallback = img.nextElementSibling;
+            if (fallback) {
+                fallback.classList.remove('hidden'); // Show the premium custom vector SVG
+            }
+        };
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FFFDF0',
+                            100: '#FEF9C3',
+                            200: '#FDE047',
+                            300: '#FACC15',
+                            400: '#EAB308',
+                            500: '#D4AF37', // Brand Luxury Gold
+                            600: '#CA8A04',
+                            700: '#A16207',
+                            800: '#854D0E',
+                            900: '#713F12',
+                            950: '#1e1603'
+                        },
+                        dark: {
+                            700: '#27272a',
+                            800: '#18181b',
+                            900: '#0f0f11',
+                            950: '#050506'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050506;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f1c40f;
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+        .gold-text-glow {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-receipt-modal-content, #print-receipt-modal-content * {
+                visibility: visible;
+            }
+            #print-receipt-modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-gray-200 bg-dark-950 flex flex-col overflow-x-hidden antialiased">
+
+<!-- Toast Notification Area -->
+<div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+<!-- Custom Confirmation Modal (No alert used) -->
+<div id="confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm hidden">
+    <div class="bg-dark-900 border border-gold-500/30 p-6 rounded-2xl w-full max-w-md gold-glow text-center mx-4">
+        <div class="w-16 h-16 mx-auto mb-4 bg-gold-500/10 rounded-full flex items-center justify-center text-gold-500 text-2xl">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2" id="confirm-title">Confirmation</h3>
+        <p class="text-gray-400 mb-6 text-sm" id="confirm-message">Voulez-vous valider cette opération ?</p>
+        <div class="flex justify-center gap-3">
+            <button id="confirm-cancel" class="px-5 py-2.5 rounded-xl bg-dark-800 text-gray-300 hover:bg-dark-700 transition font-semibold text-sm">Annuler</button>
+            <button id="confirm-success" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-400 text-black hover:brightness-110 transition font-bold text-sm">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+<!-- Lock Screen (Password: CARLIK2026) -->
+<div id="auth-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-black px-4">
+    <div class="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    
+    <div class="w-full max-w-md bg-gradient-to-b from-dark-900 to-dark-950 border border-gold-500/20 p-8 rounded-3xl shadow-2xl gold-glow relative z-10">
+        <!-- Main Logo Wrapper -->
+        <div class="flex flex-col items-center mb-8">
+            <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold-500/40 flex items-center justify-center bg-black p-1 shadow-lg shadow-gold-500/10 relative">
+                <!-- Image Tag -->
+                <img id="auth-logo" src="WhatsApp Image 2026-06-14 at 14.03.02.jpeg" alt="CARLIKE Logo" class="w-full h-full object-cover rounded-full" onerror="useFallbackLogo(this)">
+                
+                <!-- HD Vector SVG Fallback -->
+                <div class="fallback-svg-logo w-full h-full hidden absolute inset-0">
+                    <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="98" fill="black" stroke="#D4AF37" stroke-width="2"/>
+                        <g transform="translate(0, -5)">
+                            <!-- Wing 1 -->
+                            <path d="M100,85 C125,55 155,48 172,52 C148,64 125,82 110,95 Z" fill="white"/>
+                            <!-- Wing 2 -->
+                            <path d="M85,105 C115,70 150,60 168,66 C140,78 115,100 97,115 Z" fill="white"/>
+                            <!-- Wing 3 -->
+                            <path d="M70,125 C105,85 142,72 160,80 C130,92 105,118 82,135 Z" fill="white"/>
+                            <!-- Registered Sign -->
+                            <circle cx="174" cy="113" r="6" stroke="white" stroke-width="1"/>
+                            <text x="174" y="116" font-family="sans-serif" font-size="7" font-weight="bold" fill="white" text-anchor="middle">R</text>
+                        </g>
+                        <text x="100" y="142" font-family="'Orbitron', sans-serif" font-weight="900" font-size="22" fill="white" text-anchor="middle" letter-spacing="1">CARLIKE</text>
+                        <text x="100" y="160" font-family="'Inter', sans-serif" font-weight="700" font-size="7" fill="#D4AF37" text-anchor="middle" letter-spacing="2.5">MAKE YOUR CAR SPECIAL</text>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-3xl font-tech font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-500 to-gold-700 mt-4 tracking-wider">CARLIKE</h1>
+            <p class="text-[10px] text-gold-400/80 font-tech uppercase tracking-widest mt-1">Make Your Car Special</p>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label for="password-input" class="block text-xs font-semibold uppercase tracking-wider text-gold-400 mb-2">Code d'accès requis</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gold-500/50">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <input type="password" id="password-input" placeholder="Saisir le mot de passe" class="w-full bg-black/60 border border-gold-500/20 rounded-xl pl-10 pr-10 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-all font-mono text-center tracking-widest text-lg">
+                    <button id="toggle-password" type="button" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gold-500/50 hover:text-gold-400 transition">
+                        <i class="fa-solid fa-eye" id="password-eye-icon"></i>
+                    </button>
+                </div>
+                <p id="error-message" class="text-red-500 text-xs mt-2.5 text-center hidden">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Mot de passe incorrect.
+                </p>
+            </div>
+            
+            <button id="login-button" class="w-full bg-gradient-to-r from-gold-600 to-gold-400 hover:brightness-110 text-black font-bold py-3.5 px-4 rounded-xl shadow-lg hover:shadow-gold-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                <span>Déverrouiller le Logiciel</span>
+                <i class="fa-solid fa-unlock-keyhole"></i>
+            </button>
+        </div>
+
+        <div class="mt-8 text-center text-[10px] text-gray-600">
+            <p>&copy; 2026 CARLIKE Morocco. Logiciel Pro 4D Edition.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Standalone Software Layout -->
+<div id="main-app" class="hidden min-h-screen flex flex-col md:flex-row">
+    
+    <!-- Left Navigation Sidebar -->
+    <aside class="w-full md:w-64 bg-dark-900 border-b md:border-b-0 md:border-r border-gold-500/10 flex flex-col justify-between sticky top-0 z-30">
+        <div>
+            <!-- Header Brand inside sidebar -->
+            <div class="p-6 border-b border-gold-500/10 flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full border border-gold-500/30 overflow-hidden bg-black p-0.5 shadow-md relative">
+                    <img id="sidebar-logo" src="WhatsApp Image 2026-06-14 at 14.03.02.jpeg" alt="CARLIKE" class="w-full h-full object-cover rounded-full" onerror="useFallbackLogo(this)">
+                    
+                    <!-- HD Vector Fallback for Sidebar -->
+                    <div class="fallback-svg-logo w-full h-full hidden absolute inset-0">
+                        <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="100" r="98" fill="black" stroke="#D4AF37" stroke-width="2"/>
+                            <g transform="translate(0, -5)">
+                                <path d="M100,85 C125,55 155,48 172,52 C148,64 125,82 110,95 Z" fill="white"/>
+                                <path d="M85,105 C115,70 150,60 168,66 C140,78 115,100 97,115 Z" fill="white"/>
+                                <path d="M70,125 C105,85 142,72 160,80 C130,92 105,118 82,135 Z" fill="white"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-lg font-tech font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 to-gold-500 tracking-wider">CARLIKE</h2>
+                    <p class="text-[9px] text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        SYSTEM ACTIVE
+                    </p>
+                </div>
+            </div>
+
+            <!-- Software Navigation Tabs -->
+            <nav class="p-4 space-y-1.5">
+                <button onclick="switchTab('dashboard')" id="btn-tab-dashboard" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-gold-500/10 text-gold-400 border border-gold-500/20">
+                    <i class="fa-solid fa-chart-line w-5"></i>
+                    <span>Tableau de Bord</span>
+                </button>
+                <button onclick="switchTab('operation')" id="btn-tab-operation" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+                    <i class="fa-solid fa-car-tunnel w-5"></i>
+                    <span>Nouvelle Opération</span>
+                </button>
+                <button onclick="switchTab('history')" id="btn-tab-history" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+                    <i class="fa-solid fa-receipt w-5"></i>
+                    <span>Historique & CRUD</span>
+                </button>
+                <button onclick="switchTab('rolls')" id="btn-tab-rolls" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+                    <i class="fa-solid fa-scroll w-5"></i>
+                    <span>Gestion des Rouleaux</span>
+                </button>
+                <button onclick="switchTab('settings')" id="btn-tab-settings" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+                    <i class="fa-solid fa-sliders w-5"></i>
+                    <span>Database & Backup</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- System Information Block at bottom of Sidebar -->
+        <div class="p-4 border-t border-gold-500/10 bg-black/30 space-y-3">
+            <!-- Digital Clock -->
+            <div class="bg-black/50 border border-gold-500/5 rounded-xl px-3 py-2 text-center">
+                <span id="system-clock" class="text-sm font-tech font-bold text-gold-400 gold-text-glow">--:--:--</span>
+                <p class="text-[9px] text-gray-500 uppercase tracking-widest mt-0.5">Heure Locale</p>
+            </div>
+            
+            <!-- Connection Pill -->
+            <div class="flex items-center justify-center gap-2 text-[10px] text-gray-400">
+                <i class="fa-solid fa-circle text-emerald-400" id="system-online-icon"></i>
+                <span id="system-connection-text">Chrome Cache Active</span>
+            </div>
+
+            <!-- Logout -->
+            <button id="logout-button" class="w-full bg-red-950/20 border border-red-500/20 hover:bg-red-900/30 text-red-400 py-2 rounded-xl transition text-xs font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-power-off"></i>
+                <span>Verrouiller</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Workspace Frame -->
+    <main class="flex-grow flex flex-col justify-between overflow-y-auto">
+        
+        <!-- Header status bar -->
+        <header class="bg-dark-900/40 border-b border-gold-500/10 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <h1 id="workspace-title" class="text-lg font-tech font-bold text-white tracking-wide uppercase">Tableau de Bord Analytique</h1>
+                <p id="workspace-subtitle" class="text-xs text-gray-400">Indicateurs clés et performance des stocks</p>
+            </div>
+            <!-- Quick Stat Badges -->
+            <div class="flex items-center gap-3 text-xs">
+                <span class="bg-black border border-gold-500/10 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                    <span class="text-gray-400">Total Poses:</span>
+                    <strong class="text-white" id="stat-total-jobs">0</strong>
+                </span>
+                <span class="bg-black border border-gold-500/10 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-gray-400">Mètres Posés:</span>
+                    <strong class="text-white" id="stat-total-meters">0.00 m</strong>
+                </span>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Space -->
+        <div class="p-6 flex-grow max-w-7xl w-full mx-auto space-y-6">
+
+            <!-- TAB 1: DASHBOARD STATS -->
+            <section id="tab-content-dashboard" class="space-y-6">
+                <!-- Stock Overview Visual Cards (Grid) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- PPF 7.5 -->
+                    <div class="bg-gradient-to-b from-dark-900 to-dark-950 border border-gold-500/10 rounded-2xl p-5 shadow-xl relative overflow-hidden group">
+                        <div class="absolute -right-6 -bottom-6 text-gold-500/5 text-8xl font-black font-tech select-none">7.5</div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center text-gold-500 font-bold font-tech text-sm">7.5</div>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300">PPF 7.5 Mètres</h3>
+                            </div>
+                            <span class="text-xs bg-gold-950 text-gold-400 px-2 py-0.5 rounded-full border border-gold-500/20 font-semibold" id="dash-roll-7.5">Rouleau N° 1</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-2xl font-tech font-bold text-white" id="dash-stock-7.5">15.00 m</span>
+                                <span class="text-xs text-gray-500">sur 15m</span>
+                            </div>
+                            <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-gold-500/5">
+                                <div id="dash-bar-7.5" class="h-full bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-500" style="width: 100%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-500 pt-1">
+                                <span>Longueur Restante</span>
+                                <button onclick="triggerResetRoll('7.5')" class="text-gold-400 hover:text-gold-300 hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-rotate-right"></i> Nouveau Rouleau
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PPF 8.5 -->
+                    <div class="bg-gradient-to-b from-dark-900 to-dark-950 border border-gold-500/10 rounded-2xl p-5 shadow-xl relative overflow-hidden group">
+                        <div class="absolute -right-6 -bottom-6 text-gold-500/5 text-8xl font-black font-tech select-none">8.5</div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center text-gold-500 font-bold font-tech text-sm">8.5</div>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300">PPF 8.5 Mètres</h3>
+                            </div>
+                            <span class="text-xs bg-gold-950 text-gold-400 px-2 py-0.5 rounded-full border border-gold-500/20 font-semibold" id="dash-roll-8.5">Rouleau N° 1</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-2xl font-tech font-bold text-white" id="dash-stock-8.5">15.00 m</span>
+                                <span class="text-xs text-gray-500">sur 15m</span>
+                            </div>
+                            <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-gold-500/5">
+                                <div id="dash-bar-8.5" class="h-full bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-500" style="width: 100%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-500 pt-1">
+                                <span>Longueur Restante</span>
+                                <button onclick="triggerResetRoll('8.5')" class="text-gold-400 hover:text-gold-300 hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-rotate-right"></i> Nouveau Rouleau
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PPF Mate -->
+                    <div class="bg-gradient-to-b from-dark-900 to-dark-950 border border-gold-500/10 rounded-2xl p-5 shadow-xl relative overflow-hidden group">
+                        <div class="absolute -right-4 -bottom-4 text-gold-500/5 text-7xl font-black font-tech select-none">MATE</div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center text-gold-500 font-bold font-tech text-[10px]">MATE</div>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300">PPF Mate Premium</h3>
+                            </div>
+                            <span class="text-xs bg-gold-950 text-gold-400 px-2 py-0.5 rounded-full border border-gold-500/20 font-semibold" id="dash-roll-mate">Rouleau N° 1</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-2xl font-tech font-bold text-white" id="dash-stock-mate">15.00 m</span>
+                                <span class="text-xs text-gray-500">sur 15m</span>
+                            </div>
+                            <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-gold-500/5">
+                                <div id="dash-bar-mate" class="h-full bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-500" style="width: 100%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-500 pt-1">
+                                <span>Longueur Restante</span>
+                                <button onclick="triggerResetRoll('mate')" class="text-gold-400 hover:text-gold-300 hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-rotate-right"></i> Nouveau Rouleau
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Statistics Block -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Distribution by type -->
+                    <div class="bg-dark-900 border border-gold-500/10 p-5 rounded-2xl">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-gold-500"></i> Consommation Relative par Produit
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">PPF Type 7.5</span>
+                                    <span class="text-white font-bold" id="stats-total-75">0.00 m</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-black rounded-full overflow-hidden">
+                                    <div id="stats-pct-75" class="h-full bg-gold-500" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">PPF Type 8.5</span>
+                                    <span class="text-white font-bold" id="stats-total-85">0.00 m</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-black rounded-full overflow-hidden">
+                                    <div id="stats-pct-85" class="h-full bg-gold-400" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">PPF Type Mate</span>
+                                    <span class="text-white font-bold" id="stats-total-mate">0.00 m</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-black rounded-full overflow-hidden">
+                                    <div id="stats-pct-mate" class="h-full bg-amber-600" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sync Info -->
+                    <div class="bg-dark-900 border border-gold-500/10 p-5 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-database text-gold-500"></i> Stockage Local Sécurisé
+                            </h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Le logiciel **CARLIKE** sauvegarde toutes les modifications en temps réel sur la mémoire de votre navigateur Chrome. Pour éviter toute perte de données lors du nettoyage du navigateur, nous vous recommandons d'exporter périodiquement vos sauvegardes JSON.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gold-500/5 grid grid-cols-2 gap-4">
+                            <div class="text-center bg-black/40 p-3 rounded-xl border border-gold-500/5">
+                                <span class="text-[10px] text-gray-500 block uppercase">État Système</span>
+                                <strong class="text-xs text-emerald-400" id="sync-active-badge">Actif</strong>
+                            </div>
+                            <div class="text-center bg-black/40 p-3 rounded-xl border border-gold-500/5">
+                                <span class="text-[10px] text-gray-500 block uppercase">Environnement</span>
+                                <strong class="text-xs text-gold-400">GITHUB PAGES</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: REGISTER OPERATION (FORM) -->
+            <section id="tab-content-operation" class="space-y-6 hidden">
+                <div class="bg-gradient-to-b from-dark-900 to-dark-950 border border-gold-500/10 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500">
+                            <i class="fa-solid fa-square-plus"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-bold text-white font-tech">Enregistrer une Nouvelle Pose</h2>
+                            <p class="text-xs text-gray-400">Ajout d'un nouveau véhicule à la base de calcul</p>
+                        </div>
+                    </div>
+
+                    <form id="operation-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Date Input -->
+                            <div>
+                                <label for="input-date" class="block text-xs font-semibold text-gold-400/90 uppercase tracking-widest mb-2">Date de l'opération</label>
+                                <input type="date" id="input-date" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition">
+                            </div>
+
+                            <!-- Matricule Voiture -->
+                            <div>
+                                <label for="input-matricule" class="block text-xs font-semibold text-gold-400/90 uppercase tracking-widest mb-2">Matricule Véhicule</label>
+                                <input type="text" id="input-matricule" placeholder="Ex: 12345-A-1 | M-1423" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition uppercase">
+                            </div>
+
+                            <!-- Modèle de Voiture -->
+                            <div>
+                                <label for="input-modele" class="block text-xs font-semibold text-gold-400/90 uppercase tracking-widest mb-2">Modèle de Voiture</label>
+                                <input type="text" id="input-modele" placeholder="Ex: Porsche GT3 RS" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition">
+                            </div>
+
+                            <!-- Type de Pose (Select with Arrows) -->
+                            <div>
+                                <label for="input-pose" class="block text-xs font-semibold text-gold-400/90 uppercase tracking-widest mb-2">Type de Pose</label>
+                                <div class="relative">
+                                    <select id="input-pose" required class="w-full appearance-none bg-black/40 border border-gold-500/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition cursor-pointer">
+                                        <option value="" disabled selected class="text-gray-600">-- Choisir la pose (⬇) --</option>
+                                        <option value="Full Car" class="bg-dark-900">Full Car (Complet)</option>
+                                        <option value="Interior" class="bg-dark-900">Interior (Intérieur)</option>
+                                        <option value="Face Car" class="bg-dark-900">Face Car (Face Avant)</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gold-500/50">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Type de PPF (Select with Arrows) -->
+                            <div>
+                                <label for="input-ppf" class="block text-xs font-semibold text-gold-400/90 uppercase tracking-widest mb-2">Type de PPF</label>
+                                <div class="relative">
+                                    <select id="input-ppf" required class="w-full appearance-none bg-black/40 border border-gold-500/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition cursor-pointer">
+                                        <option value="" disabled selected class="text-gray-600">-- Choisir le PPF (⬇) --</option>
+                                        <option value="7.5" class="bg-dark-900">PPF 7.5</option>
+                                        <option value="8.5" class="bg-dark-900">PPF 8.5</option>
+                                        <option value="mate" class="bg-dark-900">PPF Mate</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gold-500/50">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Consommation (Mètres) -->
+                            <div>
+                                <label for="input-consommation" class="block text-xs font-semibold text-gold-400/90 uppercase tracking-widest mb-2">Consommation (Mètres)</label>
+                                <div class="relative flex items-center">
+                                    <input type="number" id="input-consommation" step="0.01" min="0.01" max="15" placeholder="Ex: 5.50" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition">
+                                    <span class="absolute right-4 text-gold-500/70 font-tech text-xs">Mètres</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Live Calculations Pane -->
+                        <div class="bg-black/60 border border-gold-500/5 rounded-xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/5 flex items-center justify-center text-gold-500">
+                                    <i class="fa-solid fa-calculator"></i>
+                                </div>
+                                <div>
+                                    <span class="text-gray-500 text-xs block">Reste du Rouleau après Pose</span>
+                                    <span class="font-tech font-bold text-lg text-white" id="live-remaining">15.00 m</span>
+                                </div>
+                            </div>
+                            <div id="live-status-container" class="flex items-center md:justify-end gap-2 text-gold-400 text-xs">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span id="live-status-text">Entrez un type de PPF et une consommation pour estimer l'état.</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" class="w-full md:w-auto bg-gradient-to-r from-gold-600 to-gold-400 text-black font-extrabold px-12 py-3.5 rounded-xl shadow-lg hover:brightness-110 active:scale-[0.99] transition uppercase tracking-widest flex items-center justify-center gap-2 text-xs">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Enregistrer la Pose</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB 3: CRUD HISTORY LOG -->
+            <section id="tab-content-history" class="space-y-6 hidden">
+                <div class="bg-dark-900 border border-gold-500/10 rounded-2xl p-6 shadow-xl">
+                    <!-- Filters and Search Toolbar -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-bold text-white font-tech">Registre & Outils d'Édition (CRUD)</h2>
+                                <p class="text-xs text-gray-400">Modifier, supprimer ou ré-imprimer vos fiches</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <!-- Search Bar -->
+                            <div class="relative w-full sm:w-60">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">
+                                    <i class="fa-solid fa-search text-xs"></i>
+                                </span>
+                                <input type="text" id="search-bar" placeholder="Immatriculation, modèle..." class="w-full bg-black/40 border border-gold-500/10 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500 transition">
+                            </div>
+
+                            <!-- PPF Type Filter -->
+                            <select id="filter-ppf" class="bg-black/40 border border-gold-500/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500 cursor-pointer">
+                                <option value="all">Tous les PPF</option>
+                                <option value="7.5">PPF 7.5</option>
+                                <option value="8.5">PPF 8.5</option>
+                                <option value="mate">PPF Mate</option>
+                            </select>
+
+                            <!-- Export CSV / Excel Button -->
+                            <button id="export-excel-button" class="bg-emerald-950/40 hover:bg-emerald-900/40 border border-emerald-500/30 text-emerald-400 px-4 py-2.5 rounded-xl transition text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-file-excel"></i>
+                                <span>Export Excel</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Operations Table -->
+                    <div class="overflow-x-auto w-full border border-gold-500/5 rounded-xl bg-black/30">
+                        <table class="w-full text-left text-xs whitespace-nowrap">
+                            <thead>
+                                <tr class="bg-black/60 text-gold-400 font-tech tracking-wider border-b border-gold-500/10 uppercase">
+                                    <th class="px-5 py-4">Date</th>
+                                    <th class="px-5 py-4">Immatriculation</th>
+                                    <th class="px-5 py-4">Modèle Véhicule</th>
+                                    <th class="px-5 py-4">Finition</th>
+                                    <th class="px-5 py-4">Matière PPF</th>
+                                    <th class="px-5 py-4">Mètres Utilisés</th>
+                                    <th class="px-5 py-4">Niveau restant (Rouleau)</th>
+                                    <th class="px-5 py-4 text-center">Actions Logiciel</th>
+                                </tr>
+                            </thead>
+                            <tbody id="operations-tbody" class="divide-y divide-gold-500/5 text-gray-300">
+                                <!-- Generated Dynamically -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- Empty State -->
+                        <div id="table-empty-state" class="hidden flex flex-col items-center justify-center py-12 text-gray-500">
+                            <i class="fa-solid fa-box-open text-3xl text-gold-500/15 mb-2"></i>
+                            <p class="text-xs font-bold text-gray-400">Aucun résultat trouvé dans l'historique</p>
+                            <p class="text-[10px] text-gray-600 mt-1">Créez une opération pour alimenter la base.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ROLLS STOCK OVERRIDE -->
+            <section id="tab-content-rolls" class="space-y-6 hidden">
+                <div class="bg-dark-900 border border-gold-500/10 rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-bold text-white font-tech">Contrôle Manuel des Rouleaux Actuels</h2>
+                            <p class="text-xs text-gray-400">Corriger ou modifier la longueur restante de vos rouleaux actifs</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-400 leading-relaxed mb-6">
+                        Utilisez cet écran pour calibrer directement vos stocks physiques si vous constatez un écart ou des pertes d'ateliers sur vos rouleaux de 15m actifs.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Reset Roll Panel for 7.5 -->
+                        <div class="bg-black/55 p-5 rounded-xl border border-gold-500/10 flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-gold-400 font-bold uppercase tracking-wider block">PPF Type 7.5</span>
+                                <p class="text-[10px] text-gray-500 mt-1">Forcer manuellement la valeur</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="relative">
+                                    <input type="number" step="0.1" id="override-input-75" placeholder="Longueur en Mètres" class="w-full bg-dark-950 border border-gold-500/10 rounded-xl px-4 py-2.5 text-xs text-white">
+                                    <span class="absolute right-3.5 top-2.5 text-[10px] text-gray-500 font-bold">METRES</span>
+                                </div>
+                                <button onclick="saveRollOverride('7.5')" class="w-full bg-gold-500/20 hover:bg-gold-500 text-gold-400 hover:text-black py-2 rounded-xl text-[11px] font-bold tracking-widest uppercase transition">
+                                    Enregistrer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Reset Roll Panel for 8.5 -->
+                        <div class="bg-black/55 p-5 rounded-xl border border-gold-500/10 flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-gold-400 font-bold uppercase tracking-wider block">PPF Type 8.5</span>
+                                <p class="text-[10px] text-gray-500 mt-1">Forcer manuellement la valeur</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="relative">
+                                    <input type="number" step="0.1" id="override-input-85" placeholder="Longueur en Mètres" class="w-full bg-dark-950 border border-gold-500/10 rounded-xl px-4 py-2.5 text-xs text-white">
+                                    <span class="absolute right-3.5 top-2.5 text-[10px] text-gray-500 font-bold">METRES</span>
+                                </div>
+                                <button onclick="saveRollOverride('8.5')" class="w-full bg-gold-500/20 hover:bg-gold-500 text-gold-400 hover:text-black py-2 rounded-xl text-[11px] font-bold tracking-widest uppercase transition">
+                                    Enregistrer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Reset Roll Panel for Mate -->
+                        <div class="bg-black/55 p-5 rounded-xl border border-gold-500/10 flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-gold-400 font-bold uppercase tracking-wider block">PPF Type Mate</span>
+                                <p class="text-[10px] text-gray-500 mt-1">Forcer manuellement la valeur</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="relative">
+                                    <input type="number" step="0.1" id="override-input-mate" placeholder="Longueur en Mètres" class="w-full bg-dark-950 border border-gold-500/10 rounded-xl px-4 py-2.5 text-xs text-white">
+                                    <span class="absolute right-3.5 top-2.5 text-[10px] text-gray-500 font-bold">METRES</span>
+                                </div>
+                                <button onclick="saveRollOverride('mate')" class="w-full bg-gold-500/20 hover:bg-gold-500 text-gold-400 hover:text-black py-2 rounded-xl text-[11px] font-bold tracking-widest uppercase transition">
+                                    Enregistrer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: BACKUP & DATABASE -->
+            <section id="tab-content-settings" class="space-y-6 hidden">
+                <div class="bg-dark-900 border border-gold-500/10 rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-bold text-white font-tech">Sauvegarde, Importation & Synchro</h2>
+                            <p class="text-xs text-gray-400">Assurez-vous de ne jamais perdre vos données locales</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-400 leading-relaxed mb-6">
+                        Le stockage s'effectue localement dans votre navigateur Chrome. Vous pouvez exporter toutes vos données sous forme de fichier JSON sécurisé ou restaurer des sauvegardes antérieures.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Export Column -->
+                        <div class="bg-black/55 p-5 rounded-xl border border-gold-500/10 flex flex-col justify-between">
+                            <div>
+                                <strong class="text-xs font-bold text-white uppercase tracking-wider block mb-1">Télécharger une Sauvegarde Complète (JSON)</strong>
+                                <span class="text-[10px] text-gray-500 leading-normal">Génère un fichier .json sécurisé contenant vos historiques de pose et vos états de stock.</span>
+                            </div>
+                            <button onclick="downloadJsonBackup()" class="w-full mt-4 bg-gold-500 text-black py-3 rounded-xl text-xs font-extrabold tracking-widest uppercase transition hover:brightness-110 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Créer Fichier JSON</span>
+                            </button>
+                        </div>
+
+                        <!-- Import Column -->
+                        <div class="bg-black/55 p-5 rounded-xl border border-gold-500/10 flex flex-col justify-between">
+                            <div>
+                                <strong class="text-xs font-bold text-white uppercase tracking-wider block mb-1">Restaurer un Fichier de Sauvegarde</strong>
+                                <span class="text-[10px] text-gray-500 leading-normal">Importez un fichier .json précédemment exporté pour remplacer la base de données actuelle.</span>
+                            </div>
+                            <div class="mt-4">
+                                <input type="file" id="import-json-file" accept=".json" class="hidden" onchange="uploadJsonBackup(event)">
+                                <button onclick="document.getElementById('import-json-file').click()" class="w-full bg-dark-800 border border-gold-500/20 text-gold-400 py-3 rounded-xl text-xs font-extrabold tracking-widest uppercase transition hover:bg-dark-700 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>Importer et Remplacer</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Factory Reset Panel -->
+                    <div class="border-t border-red-500/10 mt-6 pt-6">
+                        <div class="bg-red-950/10 border border-red-500/25 p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <strong class="text-xs text-red-400 uppercase tracking-wider block">Réinitialisation d'usine complète</strong>
+                                <span class="text-[10px] text-gray-500 leading-normal">Efface toutes les données de ce poste pour revenir à un état de stock propre. Action irréversible.</span>
+                            </div>
+                            <button onclick="triggerFactoryReset()" class="bg-red-500/15 hover:bg-red-500 text-red-500 hover:text-black border border-red-500/30 px-6 py-2.5 rounded-xl text-xs font-bold transition">
+                                Vider le Système
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MODAL: EDIT OPERATION -->
+        <div id="edit-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm hidden">
+            <div class="bg-dark-900 border border-gold-500/30 p-6 rounded-2xl w-full max-w-xl shadow-2xl gold-glow mx-4">
+                <div class="flex items-center justify-between pb-4 border-b border-gold-500/15 mb-6">
+                    <h3 class="text-base font-bold font-tech text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-gold-400"></i> Éditer l'Opération
+                    </h3>
+                    <button onclick="closeEditModal()" class="text-gray-400 hover:text-white transition text-lg">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form id="edit-form" class="space-y-4">
+                    <input type="hidden" id="edit-op-id">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit-date" class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Date</label>
+                            <input type="date" id="edit-date" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-3 py-2.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label for="edit-matricule" class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Immatriculation</label>
+                            <input type="text" id="edit-matricule" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-3 py-2.5 text-xs text-white uppercase">
+                        </div>
+                        <div>
+                            <label for="edit-modele" class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Modèle</label>
+                            <input type="text" id="edit-modele" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-3 py-2.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label for="edit-pose" class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Finition Pose</label>
+                            <select id="edit-pose" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-3 py-2.5 text-xs text-white">
+                                <option value="Full Car">Full Car (Complet)</option>
+                                <option value="Interior">Interior (Intérieur)</option>
+                                <option value="Face Car">Face Car (Face Avant)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-ppf" class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Type PPF</label>
+                            <select id="edit-ppf" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-3 py-2.5 text-xs text-white">
+                                <option value="7.5">PPF 7.5</option>
+                                <option value="8.5">PPF 8.5</option>
+                                <option value="mate">PPF Mate</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-consommation" class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Consommation (m)</label>
+                            <input type="number" step="0.01" min="0.01" max="15" id="edit-consommation" required class="w-full bg-black/40 border border-gold-500/10 rounded-xl px-3 py-2.5 text-xs text-white">
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex justify-end gap-3">
+                        <button type="button" onclick="closeEditModal()" class="px-5 py-2 rounded-xl bg-dark-800 text-gray-300 hover:bg-dark-700 transition text-xs font-semibold">Annuler</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-gold-600 to-gold-400 text-black font-extrabold text-xs uppercase tracking-wider">Enregistrer les Modifications</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: PRINTABLE RECEIPT / CLIENT TICKET -->
+        <div id="receipt-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm hidden">
+            <div class="bg-dark-900 border border-gold-500/30 rounded-2xl w-full max-w-sm shadow-2xl gold-glow mx-4 overflow-hidden">
+                <div class="p-4 bg-black/50 border-b border-gold-500/10 flex justify-between items-center">
+                    <span class="text-xs font-tech font-bold text-gold-400 uppercase tracking-widest">Générateur de Fiche</span>
+                    <button onclick="closeReceiptModal()" class="text-gray-400 hover:text-white transition">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+                
+                <!-- Ticket Content Box for Styling Print -->
+                <div class="p-6 text-center" id="print-receipt-modal-content">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border border-gold-500/30 bg-black p-0.5 mb-2 relative">
+                            <img src="WhatsApp Image 2026-06-14 at 14.03.02.jpeg" alt="CARLIKE" class="w-full h-full object-cover rounded-full" onerror="useFallbackLogo(this)">
+                            
+                            <!-- HD Vector Fallback for Print -->
+                            <div class="fallback-svg-logo w-full h-full hidden absolute inset-0">
+                                <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="100" cy="100" r="98" fill="black" stroke="#D4AF37" stroke-width="2"/>
+                                    <g transform="translate(0, -5)">
+                                        <path d="M100,85 C125,55 155,48 172,52 C148,64 125,82 110,95 Z" fill="white"/>
+                                        <path d="M85,105 C115,70 150,60 168,66 C140,78 115,100 97,115 Z" fill="white"/>
+                                        <path d="M70,125 C105,85 142,72 160,80 C130,92 105,118 82,135 Z" fill="white"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white tracking-widest text-black-print">CARLIKE</h4>
+                        <p class="text-[9px] text-gold-400 tracking-wider font-tech uppercase font-bold-print">MAKE YOUR CAR SPECIAL</p>
+                    </div>
+
+                    <div class="border-y border-dashed border-gold-500/20 py-3 my-4 space-y-2 text-left text-xs text-gray-300 text-black-print">
+                        <div class="flex justify-between"><span class="text-gray-500 font-normal-print">Date:</span> <strong class="text-white font-bold-print" id="rec-date">--/--/----</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500 font-normal-print">Immatriculation:</span> <strong class="text-white font-bold-print uppercase" id="rec-matricule">--</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500 font-normal-print">Modèle:</span> <strong class="text-white font-bold-print" id="rec-modele">--</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500 font-normal-print">Finition:</span> <strong class="text-white font-bold-print" id="rec-pose">--</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500 font-normal-print">Matière PPF:</span> <strong class="text-white font-bold-print" id="rec-ppf">--</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500 font-normal-print">Consommation:</span> <strong class="text-gold-400 font-bold-print font-tech" id="rec-cons">0.00 m</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500 font-normal-print">Reste Rouleau:</span> <strong class="text-gray-400 font-bold-print font-tech" id="rec-rest">0.00 m</strong></div>
+                    </div>
+                    
+                    <p class="text-[9px] text-gray-500 uppercase tracking-wider text-black-print">Merci de faire confiance à CARLIKE Morocco</p>
+                </div>
+
+                <div class="p-4 bg-black/30 border-t border-gold-500/10 flex gap-2">
+                    <button onclick="closeReceiptModal()" class="w-1/2 py-2.5 bg-dark-800 text-gray-400 hover:text-white rounded-xl text-xs font-bold transition">Fermer</button>
+                    <button onclick="window.print()" class="w-1/2 py-2.5 bg-gradient-to-r from-gold-600 to-gold-400 text-black rounded-xl text-xs font-extrabold tracking-wider uppercase transition">
+                        <i class="fa-solid fa-print"></i> Imprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Software Footer -->
+        <footer class="bg-dark-900/60 border-t border-gold-500/10 py-4 px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-gray-500">
+            <p>&copy; 2026 CARLIKE Morocco. Tous droits réservés.</p>
+            <div class="flex items-center gap-3">
+                <span class="text-gold-500/40">●</span>
+                <span>SYSTEM VERSION 4.2D CLOUD PRO</span>
+                <span class="text-gold-500/40">●</span>
+                <span>CHROME SECURE RUNTIME</span>
+            </div>
+        </footer>
+    </main>
+</div>
+
+<script>
+    const ACCESS_KEY = "CARLIK2026";
+    const DEFAULT_ROLL_M = 15.00;
+
+    // Database state structure
+    window.dbState = {
+        operations: [],
+        stocks: {
+            "7.5": { currentLength: 15.00, currentRollIndex: 1 },
+            "8.5": { currentLength: 15.00, currentRollIndex: 1 },
+            "mate": { currentLength: 15.00, currentRollIndex: 1 }
+        }
+    };
+
+    // Chrome Local Cache load fallback
+    function loadLocalCache() {
+        const cached = localStorage.getItem('carlike_ppf_cloud_db');
+        if (cached) {
+            try {
+                window.dbState = JSON.parse(cached);
+                // Schema validation
+                if (!window.dbState.operations) window.dbState.operations = [];
+                if (!window.dbState.stocks) {
+                    window.dbState.stocks = {
+                        "7.5": { currentLength: 15.00, currentRollIndex: 1 },
+                        "8.5": { currentLength: 15.00, currentRollIndex: 1 },
+                        "mate": { currentLength: 15.00, currentRollIndex: 1 }
+                    };
+                }
+            } catch (e) {
+                console.error("Cache corrupted, rebuilding.");
+                initFreshDB();
+            }
+        } else {
+            initFreshDB();
+        }
+        recomputeChronologicalStocks();
+        window.refreshUI();
+    }
+
+    function initFreshDB() {
+        window.dbState = {
+            operations: [],
+            stocks: {
+                "7.5": { currentLength: 15.00, currentRollIndex: 1 },
+                "8.5": { currentLength: 15.00, currentRollIndex: 1 },
+                "mate": { currentLength: 15.00, currentRollIndex: 1 }
+            }
+        };
+        saveLocalCache();
+    }
+
+    function saveLocalCache() {
+        localStorage.setItem('carlike_ppf_cloud_db', JSON.stringify(window.dbState));
+    }
+
+    // Recalculates stock levels sequentially based on date stamps to prevent async roll mismatching
+    function recomputeChronologicalStocks() {
+        window.dbState.stocks = {
+            "7.5": { currentLength: 15.00, currentRollIndex: 1 },
+            "8.5": { currentLength: 15.00, currentRollIndex: 1 },
+            "mate": { currentLength: 15.00, currentRollIndex: 1 }
+        };
+
+        if (!window.dbState.operations || !Array.isArray(window.dbState.operations)) {
+            window.dbState.operations = [];
+            return;
+        }
+
+        // Sort all registered operations oldest to newest
+        const sorted = [...window.dbState.operations].sort((a, b) => new Date(a.date) - new Date(b.date));
+        
+        // Re-inject chronological stats to rebuild rolls accurately
+        window.dbState.operations = [];
+
+        sorted.forEach(op => {
+            const ppf = op.typePPF;
+            const cons = parseFloat(op.consommation) || 0;
+            let activeStock = window.dbState.stocks[ppf].currentLength;
+
+            // Compute standard roll decrement or transition to fresh roll automatically
+            if (activeStock >= cons) {
+                activeStock -= cons;
+            } else {
+                window.dbState.stocks[ppf].currentRollIndex += 1;
+                activeStock = DEFAULT_ROLL_M - cons;
+            }
+
+            window.dbState.stocks[ppf].currentLength = activeStock;
+
+            // Attach computed attributes back
+            op.resteRouleau = activeStock;
+            op.rollIndex = window.dbState.stocks[ppf].currentRollIndex;
+            window.dbState.operations.push(op);
+        });
+    }
+
+    // Globalize key database modifiers
+    window.saveRollOverride = function(type) {
+        const inputVal = parseFloat(document.getElementById(`override-input-${type.replace('.', '')}`).value);
+        if (isNaN(inputVal) || inputVal < 0 || inputVal > DEFAULT_ROLL_M) {
+            window.showToast("Erreur", `Veuillez spécifier une valeur valide entre 0 et ${DEFAULT_ROLL_M}m.`, "error");
+            return;
+        }
+
+        window.triggerConfirmation(
+            "Forcer la longueur",
+            `Voulez-vous écraser la valeur courante du PPF ${type} par ${inputVal.toFixed(2)}m ?`,
+            () => {
+                window.dbState.stocks[type].currentLength = inputVal;
+                saveLocalCache();
+                document.getElementById(`override-input-${type.replace('.', '')}`).value = '';
+                window.showToast("Stock Modifié", `La longueur du PPF ${type} est maintenant de ${inputVal.toFixed(2)}m.`, "success");
+                window.refreshUI();
+            }
+        );
+    }
+
+    window.triggerResetRoll = function(type) {
+        const label = type === 'mate' ? 'Mate' : 'Type ' + type;
+        window.triggerConfirmation(
+            "Nouveau Rouleau",
+            `Voulez-vous entamer un nouveau rouleau de ${DEFAULT_ROLL_M}m pour le PPF ${label} ? Le reste actuel sera considéré comme perte.`,
+            () => {
+                window.dbState.stocks[type].currentLength = DEFAULT_ROLL_M;
+                window.dbState.stocks[type].currentRollIndex += 1;
+                saveLocalCache();
+                window.showToast("Rouleau Rechargé", `Nouveau rouleau de 15m pour le PPF ${label} activé.`, "success");
+                window.refreshUI();
+            }
+        );
+    }
+
+    // DOM Auth Elements
+    const authScreen = document.getElementById('auth-screen');
+    const mainApp = document.getElementById('main-app');
+    const passwordInput = document.getElementById('password-input');
+    const loginBtn = document.getElementById('login-button');
+    const togglePassBtn = document.getElementById('toggle-password');
+    const passEyeIcon = document.getElementById('password-eye-icon');
+    const loginError = document.getElementById('error-message');
+
+    // Show/Hide password toggle logic
+    togglePassBtn.addEventListener('click', () => {
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            passEyeIcon.className = "fa-solid fa-eye-slash";
+        } else {
+            passwordInput.type = 'password';
+            passEyeIcon.className = "fa-solid fa-eye";
+        }
+    });
+
+    // Execute authentication verification
+    function attemptSystemUnlock() {
+        const value = passwordInput.value.trim();
+        if (value === ACCESS_KEY || value.toUpperCase() === ACCESS_KEY) {
+            loginError.classList.add('hidden');
+            
+            // Animation sequence
+            authScreen.classList.add('transition-all', 'duration-500', 'opacity-0');
+            setTimeout(() => {
+                authScreen.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                switchTab('dashboard');
+                showToast("Accès Autorisé", "Lancement de CARLIKE Pro 4D.", "success");
+            }, 450);
+        } else {
+            loginError.classList.remove('hidden');
+            passwordInput.classList.add('border-red-500');
+            setTimeout(() => {
+                passwordInput.classList.remove('border-red-500');
+            }, 600);
+        }
+    }
+
+    loginBtn.addEventListener('click', attemptSystemUnlock);
+    passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') attemptSystemUnlock();
+    });
+
+    // Lock session
+    document.getElementById('logout-button').addEventListener('click', () => {
+        triggerConfirmation(
+            "Verrouiller la session",
+            "Voulez-vous fermer la session active et verrouiller le terminal ?",
+            () => {
+                passwordInput.value = '';
+                authScreen.classList.remove('hidden', 'opacity-0');
+                mainApp.classList.add('hidden');
+                showToast("Session Verrouillée", "Données sécurisées localement.");
+            }
+        );
+    });
+
+    // Live Calculation preview triggers
+    function calculateLiveRemaining() {
+        const ppf = document.getElementById('input-ppf').value;
+        const consVal = parseFloat(document.getElementById('input-consommation').value);
+        const liveRemainingEl = document.getElementById('live-remaining');
+        const liveStatusTextEl = document.getElementById('live-status-text');
+        const liveStatusContainer = document.getElementById('live-status-container');
+
+        if (!ppf) {
+            liveRemainingEl.innerText = `${DEFAULT_ROLL_M.toFixed(2)} m`;
+            liveStatusTextEl.innerText = "Choisissez un type de rouleau PPF.";
+            liveStatusContainer.className = "flex items-center md:justify-end gap-2 text-gray-500 text-xs";
+            return;
+        }
+
+        const currentLength = window.dbState.stocks[ppf].currentLength;
+        const activeIndex = window.dbState.stocks[ppf].currentRollIndex;
+
+        if (isNaN(consVal) || consVal <= 0) {
+            liveRemainingEl.innerText = `${currentLength.toFixed(2)} m`;
+            liveStatusTextEl.innerText = `Niveau actuel du Rouleau N°${activeIndex}`;
+            liveStatusContainer.className = "flex items-center md:justify-end gap-2 text-gold-400 text-xs";
+            return;
+        }
+
+        if (consVal > DEFAULT_ROLL_M) {
+            liveRemainingEl.innerText = "Erreur";
+            liveStatusTextEl.innerText = `La valeur ne doit pas être supérieure à ${DEFAULT_ROLL_M}m`;
+            liveStatusContainer.className = "flex items-center md:justify-end gap-2 text-red-500 text-xs";
+            return;
+        }
+
+        if (currentLength >= consVal) {
+            const result = currentLength - consVal;
+            liveRemainingEl.innerText = `${result.toFixed(2)} m`;
+            liveStatusTextEl.innerText = `L'opération s'inscrit dans le Rouleau N°${activeIndex}.`;
+            liveStatusContainer.className = "flex items-center md:justify-end gap-2 text-emerald-400 text-xs";
+        } else {
+            const result = DEFAULT_ROLL_M - consVal;
+            liveRemainingEl.innerText = `${result.toFixed(2)} m`;
+            liveStatusTextEl.innerText = `Rouleau N°${activeIndex} trop court. Un NOUVEAU Rouleau N°${activeIndex+1} sera ouvert.`;
+            liveStatusContainer.className = "flex items-center md:justify-end gap-2 text-amber-500 text-xs";
+        }
+    }
+
+    document.getElementById('input-ppf').addEventListener('change', calculateLiveRemaining);
+    document.getElementById('input-consommation').addEventListener('input', calculateLiveRemaining);
+
+    // DOM Form Submit handler
+    const opForm = document.getElementById('operation-form');
+    opForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const date = document.getElementById('input-date').value;
+        const matricule = document.getElementById('input-matricule').value.trim().toUpperCase();
+        const modele = document.getElementById('input-modele').value.trim();
+        const typePose = document.getElementById('input-pose').value;
+        const typePPF = document.getElementById('input-ppf').value;
+        const consommation = parseFloat(document.getElementById('input-consommation').value);
+
+        if (!date || !matricule || !modele || !typePose || !typePPF || isNaN(consommation) || consommation <= 0) {
+            window.showToast("Champs Requis", "Veuillez vérifier et compléter tous les champs.", "warning");
+            return;
+        }
+
+        if (consommation > DEFAULT_ROLL_M) {
+            window.showToast("Valeur Incorrecte", `La consommation ne peut pas dépasser la taille totale d'un rouleau standard (${DEFAULT_ROLL_M}m).`, "error");
+            return;
+        }
+
+        // Active roll state logic
+        let activeStock = window.dbState.stocks[typePPF].currentLength;
+        let rollIdx = window.dbState.stocks[typePPF].currentRollIndex;
+        let automaticallyOpenedRoll = false;
+
+        if (activeStock >= consommation) {
+            activeStock -= consommation;
+        } else {
+            automaticallyOpenedRoll = true;
+            rollIdx += 1;
+            activeStock = DEFAULT_ROLL_M - consommation;
+        }
+
+        // Save into operational models
+        window.dbState.stocks[typePPF].currentLength = activeStock;
+        window.dbState.stocks[typePPF].currentRollIndex = rollIdx;
+
+        const record = {
+            id: Date.now().toString() + Math.random().toString(36).substr(2, 5),
+            date,
+            matricule,
+            modele,
+            typePose,
+            typePPF,
+            consommation,
+            resteRouleau: activeStock,
+            rollIndex: rollIdx
+        };
+
+        window.dbState.operations.push(record);
+        saveLocalCache();
+
+        // Inform user elegantly
+        if (automaticallyOpenedRoll) {
+            window.showToast("Nouveau Rouleau Entamé", `Le reste était insuffisant. Un nouveau rouleau de ${DEFAULT_ROLL_M}m pour le PPF ${typePPF} a été initialisé. (Rouleau N°${rollIdx})`, "warning");
+        } else {
+            window.showToast("Succès", `La pose sur le véhicule ${matricule} a été enregistrée avec succès.`, "success");
+        }
+
+        // Reset inputs & values
+        document.getElementById('input-matricule').value = '';
+        document.getElementById('input-modele').value = '';
+        document.getElementById('input-pose').value = '';
+        document.getElementById('input-ppf').value = '';
+        document.getElementById('input-consommation').value = '';
+
+        // Recalculate and go back to dashboard
+        calculateLiveRemaining();
+        switchTab('dashboard');
+    });
+
+    window.deleteOperation = function(id) {
+        window.triggerConfirmation(
+            "Supprimer l'opération",
+            "Voulez-vous supprimer définitivement cet enregistrement ? Les stocks de rouleaux seront automatiquement recalibrés chronologiquement.",
+            () => {
+                const index = window.dbState.operations.findIndex(o => o.id === id);
+                if (index !== -1) {
+                    window.dbState.operations.splice(index, 1);
+                    recomputeChronologicalStocks();
+                    saveLocalCache();
+                    window.showToast("Supprimé", "L'opération a été retirée.", "success");
+                    window.refreshUI();
+                }
+            }
+        );
+    }
+
+    // Submit edit form
+    document.getElementById('edit-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById('edit-op-id').value;
+        const index = window.dbState.operations.findIndex(o => o.id === id);
+
+        if (index !== -1) {
+            const consVal = parseFloat(document.getElementById('edit-consommation').value);
+            if (consVal > DEFAULT_ROLL_M || consVal <= 0) {
+                window.showToast("Erreur", `Consommation invalide (max ${DEFAULT_ROLL_M}m).`, "error");
+                return;
+            }
+
+            // Update core variables
+            window.dbState.operations[index].date = document.getElementById('edit-date').value;
+            window.dbState.operations[index].matricule = document.getElementById('edit-matricule').value.trim().toUpperCase();
+            window.dbState.operations[index].modele = document.getElementById('edit-modele').value.trim();
+            window.dbState.operations[index].typePose = document.getElementById('edit-pose').value;
+            window.dbState.operations[index].typePPF = document.getElementById('edit-ppf').value;
+            window.dbState.operations[index].consommation = consVal;
+
+            // Sequential Chronological Re-run
+            recomputeChronologicalStocks();
+            saveLocalCache();
+            window.closeEditModal();
+            window.showToast("Enregistré", "Données recalculées et enregistrées avec succès.", "success");
+            window.refreshUI();
+        }
+    });
+
+    window.triggerFactoryReset = function() {
+        window.triggerConfirmation(
+            "Réinitialisation d'usine",
+            "Êtes-vous sûr de vouloir tout effacer ? Toutes vos fiches de pose enregistrées seront perdues.",
+            () => {
+                initFreshDB();
+                window.showToast("Système Vierge", "Toutes les opérations et longueurs de stocks ont été réinitialisées.", "success");
+                switchTab('dashboard');
+            }
+        );
+    }
+
+    window.uploadJsonBackup = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (parsed && parsed.operations && parsed.stocks) {
+                    window.triggerConfirmation(
+                        "Restaurer la sauvegarde",
+                        "Cette action remplacera toutes les opérations en cours par les données du fichier importé. Confirmer ?",
+                        () => {
+                            window.dbState = parsed;
+                            recomputeChronologicalStocks();
+                            saveLocalCache();
+                            window.showToast("Base de données restaurée", "Le fichier de sauvegarde a été importé.", "success");
+                            switchTab('dashboard');
+                        }
+                    );
+                } else {
+                    window.showToast("Données Incompatibles", "Le format de fichier de sauvegarde est invalide.", "error");
+                }
+            } catch (err) {
+                window.showToast("Erreur de Lecture", "Le fichier n'a pas pu être analysé.", "error");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    // Event listeners for sorting & searches
+    document.getElementById('search-bar').addEventListener('input', refreshUI);
+    document.getElementById('filter-ppf').addEventListener('change', refreshUI);
+
+    // Triggers a modal filled with current selected operations variables for updates
+    function openEditModal(id) {
+        const target = window.dbState.operations.find(o => o.id === id);
+        if (!target) return;
+
+        document.getElementById('edit-op-id').value = target.id;
+        document.getElementById('edit-date').value = target.date;
+        document.getElementById('edit-matricule').value = target.matricule;
+        document.getElementById('edit-modele').value = target.modele;
+        document.getElementById('edit-pose').value = target.typePose;
+        document.getElementById('edit-ppf').value = target.typePPF;
+        document.getElementById('edit-consommation').value = target.consommation;
+
+        document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+        document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    // Opens a printable visual card template of the transaction
+    function printReceiptTicket(id) {
+        const target = window.dbState.operations.find(o => o.id === id);
+        if (!target) return;
+
+        // Populate elements
+        document.getElementById('rec-date').innerText = new Date(target.date).toLocaleDateString('fr-FR');
+        document.getElementById('rec-matricule').innerText = target.matricule;
+        document.getElementById('rec-modele').innerText = target.modele;
+        document.getElementById('rec-pose').innerText = target.typePose;
+        document.getElementById('rec-ppf').innerText = target.typePPF === 'mate' ? 'Mate' : 'Type ' + target.typePPF;
+        document.getElementById('rec-cons').innerText = `${target.consommation.toFixed(2)} m`;
+        document.getElementById('rec-rest').innerText = `${target.resteRouleau.toFixed(2)} m (R${target.rollIndex})`;
+
+        // Launch Modal
+        document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+        document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    // Generates a robust Excel-readable CSV formatted file
+    document.getElementById('export-excel-button').addEventListener('click', function() {
+        if (window.dbState.operations.length === 0) {
+            showToast("Aucune donnée", "L'historique est vide pour le moment.", "warning");
+            return;
+        }
+
+        const headers = ["ID", "Date", "Matricule", "Modele", "Type Pose", "Type PPF", "Consommation (m)", "Reste Rouleau (m)", "Index Rouleau"];
+        const sorted = [...window.dbState.operations].sort((a, b) => new Date(a.date) - new Date(b.date));
+        
+        const rows = sorted.map(op => [
+            op.id,
+            op.date,
+            `"${op.matricule.replace(/"/g, '""')}"`,
+            `"${op.modele.replace(/"/g, '""')}"`,
+            op.typePose,
+            op.typePPF,
+            op.consommation.toFixed(2),
+            op.resteRouleau.toFixed(2),
+            op.rollIndex
+        ]);
+
+        let csvString = headers.join(";") + "\n" + rows.map(r => r.join(";")).join("\n");
+        
+        // Output UTF-8 BOM to Excel compatibility
+        const blob = new Blob(["\ufeff" + csvString], { type: 'text/csv;charset=utf-8;' });
+        const downloadUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = downloadUrl;
+        a.download = `CARLIKE_PPF_DATABASE_${new Date().toISOString().slice(0,10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        showToast("Export Excel", "Téléchargement du fichier CSV démarré.", "success");
+    });
+
+    // Local JSON Backup creators
+    function downloadJsonBackup() {
+        const stringified = JSON.stringify(window.dbState, null, 2);
+        const blob = new Blob([stringified], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `CARLIKE_PRO_BACKUP_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast("Fichier JSON Créé", "Sauvegarde téléchargée avec succès.", "success");
+    }
+
+    // General-purpose confirmation engine (replaces native alert blocks)
+    let pendingAction = null;
+    function triggerConfirmation(title, message, callback) {
+        document.getElementById('confirm-title').innerText = title;
+        document.getElementById('confirm-message').innerText = message;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+        pendingAction = callback;
+    }
+
+    document.getElementById('confirm-cancel').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        pendingAction = null;
+    });
+
+    document.getElementById('confirm-success').addEventListener('click', () => {
+        if (pendingAction) pendingAction();
+        document.getElementById('confirm-modal').classList.add('hidden');
+        pendingAction = null;
+    });
+
+    // Toast manager
+    function showToast(title, message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `transform translate-x-12 opacity-0 transition-all duration-300 ease-out bg-dark-900 border p-4 rounded-xl shadow-2xl flex gap-3 max-w-sm w-80 gold-glow pointer-events-auto`;
+        
+        let borderClass = 'border-gold-500/30';
+        let iconClass = 'fa-solid fa-circle-info text-gold-500';
+
+        if (type === 'success') {
+            borderClass = 'border-emerald-500/30';
+            iconClass = 'fa-solid fa-circle-check text-emerald-400';
+        } else if (type === 'warning') {
+            borderClass = 'border-amber-500/30';
+            iconClass = 'fa-solid fa-circle-exclamation text-amber-500';
+        } else if (type === 'error') {
+            borderClass = 'border-red-500/30';
+            iconClass = 'fa-solid fa-triangle-exclamation text-red-500';
+        }
+
+        toast.className += ` ${borderClass}`;
+        toast.innerHTML = `
+            <div class="text-base"><i class="${iconClass}"></i></div>
+            <div>
+                <h4 class="font-bold text-xs text-white uppercase tracking-wider font-tech">${title}</h4>
+                <p class="text-[11px] text-gray-400 mt-0.5">${message}</p>
+            </div>
+        `;
+        
+        container.appendChild(toast);
+        setTimeout(() => toast.classList.remove('translate-x-12', 'opacity-0'), 10);
+        setTimeout(() => {
+            toast.classList.add('translate-x-12', 'opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 5000);
+    }
+
+    // Handles the UI Tab switcher transitions
+    function switchTab(tabId) {
+        // Tab identifiers
+        const tabs = ['dashboard', 'operation', 'history', 'rolls', 'settings'];
+        tabs.forEach(t => {
+            const el = document.getElementById(`tab-content-${t}`);
+            const btn = document.getElementById(`btn-tab-${t}`);
+            if (t === tabId) {
+                el.classList.remove('hidden');
+                btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-gold-500/10 text-gold-400 border border-gold-500/20";
+            } else {
+                el.classList.add('hidden');
+                btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/5 border border-transparent";
+            }
+        });
+
+        // Set contextual subtitle headers
+        const headerTitle = document.getElementById('workspace-title');
+        const headerSubtitle = document.getElementById('workspace-subtitle');
+
+        if (tabId === 'dashboard') {
+            headerTitle.innerText = "Tableau de Bord Analytique";
+            headerSubtitle.innerText = "Indicateurs clés et performance des stocks";
+        } else if (tabId === 'operation') {
+            headerTitle.innerText = "Ajouter une Opération";
+            headerSubtitle.innerText = "Enregistrement d'une pose de PPF sur véhicule";
+        } else if (tabId === 'history') {
+            headerTitle.innerText = "Registre & CRUD";
+            headerSubtitle.innerText = "Visualiser, rechercher et modifier l'historique";
+        } else if (tabId === 'rolls') {
+            headerTitle.innerText = "Calibrage Manuel des Stocks";
+            headerSubtitle.innerText = "Écraser la longueur d'un rouleau actif";
+        } else if (tabId === 'settings') {
+            headerTitle.innerText = "Base de données & Sync";
+            headerSubtitle.innerText = "Gérer le stockage local de l'application";
+        }
+
+        refreshUI();
+    }
+
+    // Master GUI render loop
+    function refreshUI() {
+        if (!window.dbState) return;
+
+        // 1. Update Global KPI Header stats
+        document.getElementById('stat-total-jobs').innerText = window.dbState.operations.length;
+        const totalUsedMeters = window.dbState.operations.reduce((acc, current) => acc + (parseFloat(current.consommation) || 0), 0);
+        document.getElementById('stat-total-meters').innerText = `${totalUsedMeters.toFixed(2)} m`;
+
+        // 2. Update stock overview widgets
+        const types = ["7.5", "8.5", "mate"];
+        types.forEach(t => {
+            if (window.dbState.stocks[t]) {
+                const len = window.dbState.stocks[t].currentLength;
+                const index = window.dbState.stocks[t].currentRollIndex;
+
+                // Widget bindings
+                document.getElementById(`dash-stock-${t}`).innerText = `${len.toFixed(2)} m`;
+                document.getElementById(`dash-roll-${t}`).innerText = `Rouleau N° ${index}`;
+
+                const pct = (len / DEFAULT_ROLL_M) * 100;
+                const bar = document.getElementById(`dash-bar-${t}`);
+                bar.style.width = `${pct}%`;
+
+                // Style thresholds
+                if (pct < 20) {
+                    bar.className = "h-full bg-gradient-to-r from-red-600 to-red-400 transition-all duration-500";
+                } else if (pct < 50) {
+                    bar.className = "h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-500";
+                } else {
+                    bar.className = "h-full bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-500";
+                }
+            }
+        });
+
+        // 3. Compute consumption indicators
+        let sum75 = 0, sum85 = 0, sumMate = 0;
+        window.dbState.operations.forEach(op => {
+            if (op.typePPF === '7.5') sum75 += (parseFloat(op.consommation) || 0);
+            else if (op.typePPF === '8.5') sum85 += (parseFloat(op.consommation) || 0);
+            else if (op.typePPF === 'mate') sumMate += (parseFloat(op.consommation) || 0);
+        });
+
+        const totalCons = sum75 + sum85 + sumMate;
+        document.getElementById('stats-total-75').innerText = `${sum75.toFixed(2)} m`;
+        document.getElementById('stats-total-85').innerText = `${sum85.toFixed(2)} m`;
+        document.getElementById('stats-total-mate').innerText = `${sumMate.toFixed(2)} m`;
+
+        if (totalCons > 0) {
+            document.getElementById('stats-pct-75').style.width = `${(sum75 / totalCons) * 100}%`;
+            document.getElementById('stats-pct-85').style.width = `${(sum85 / totalCons) * 100}%`;
+            document.getElementById('stats-pct-mate').style.width = `${(sumMate / totalCons) * 100}%`;
+        } else {
+            document.getElementById('stats-pct-75').style.width = `0%`;
+            document.getElementById('stats-pct-85').style.width = `0%`;
+            document.getElementById('stats-pct-mate').style.width = `0%`;
+        }
+
+        // 4. Populate table
+        renderOperationsTable();
+    }
+
+    // Populate and filter search list items
+    function renderOperationsTable() {
+        const tbody = document.getElementById('operations-tbody');
+        const emptyState = document.getElementById('table-empty-state');
+        const search = document.getElementById('search-bar').value.toLowerCase();
+        const ppfFilter = document.getElementById('filter-ppf').value;
+
+        tbody.innerHTML = '';
+
+        const chronologicalDesc = [...window.dbState.operations].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        const filtered = chronologicalDesc.filter(op => {
+            const matchesSearch = op.matricule.toLowerCase().includes(search) || op.modele.toLowerCase().includes(search);
+            const matchesFilter = ppfFilter === 'all' || op.typePPF === ppfFilter;
+            return matchesSearch && matchesFilter;
+        });
+
+        if (filtered.length === 0) {
+            emptyState.classList.remove('hidden');
+        } else {
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(op => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-gold-500/5 transition border-b border-gold-500/5";
+
+                const dateStr = new Date(op.date).toLocaleDateString('fr-FR', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                });
+
+                const badgeColor = op.typePPF === 'mate' ? 'bg-zinc-800 text-zinc-300 border border-zinc-700' : 'bg-gold-950/40 text-gold-400 border border-gold-500/20';
+
+                tr.innerHTML = `
+                    <td class="px-5 py-4 font-semibold font-tech text-gray-400">${dateStr}</td>
+                    <td class="px-5 py-4 font-bold text-white uppercase tracking-wider">${op.matricule}</td>
+                    <td class="px-5 py-4 font-semibold text-gray-200">${op.modele}</td>
+                    <td class="px-5 py-4">
+                        <span class="px-2 py-0.5 rounded-full bg-black border border-gray-800 text-gray-400 text-[10px] font-bold uppercase tracking-wider">
+                            ${op.typePose}
+                        </span>
+                    </td>
+                    <td class="px-5 py-4">
+                        <span class="px-2 py-0.5 rounded-full ${badgeColor} text-[10px] font-bold uppercase tracking-wider">
+                            ${op.typePPF === 'mate' ? 'Mate' : 'Type ' + op.typePPF}
+                        </span>
+                    </td>
+                    <td class="px-5 py-4 font-bold font-tech text-white">${op.consommation.toFixed(2)} m</td>
+                    <td class="px-5 py-4 font-bold text-gold-400 font-tech">
+                        ${op.resteRouleau.toFixed(2)} m
+                        <span class="text-[9px] text-gray-500 font-normal"> (Rouleau N°${op.rollIndex})</span>
+                    </td>
+                    <td class="px-5 py-4 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="printReceiptTicket('${op.id}')" class="p-2 text-gold-400 hover:text-gold-300 bg-gold-950/20 border border-gold-500/10 rounded-lg transition" title="Imprimer la Fiche">
+                                <i class="fa-solid fa-print"></i>
+                            </button>
+                            <button onclick="openEditModal('${op.id}')" class="p-2 text-sky-400 hover:text-sky-300 bg-sky-950/20 border border-sky-500/10 rounded-lg transition" title="Éditer">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button onclick="deleteOperation('${op.id}')" class="p-2 text-red-500 hover:text-red-400 bg-red-950/20 border border-red-500/10 rounded-lg transition" title="Supprimer">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+    }
+
+    // Dynamic Clock ticking loop
+    function tickClock() {
+        const d = new Date();
+        const h = String(d.getHours()).padStart(2, '0');
+        const m = String(d.getMinutes()).padStart(2, '0');
+        const s = String(d.getSeconds()).padStart(2, '0');
+        document.getElementById('system-clock').innerText = `${h}:${m}:${s}`;
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    // Default dates initialization
+    document.getElementById('input-date').value = new Date().toISOString().split('T')[0];
+
+    // Export variables globally for browser compatibility
+    window.showToast = showToast;
+    window.triggerConfirmation = triggerConfirmation;
+    window.switchTab = switchTab;
+    window.refreshUI = refreshUI;
+    window.openEditModal = openEditModal;
+    window.closeEditModal = () => document.getElementById('edit-modal').classList.add('hidden');
+    window.printReceiptTicket = printReceiptTicket;
+    window.closeReceiptModal = closeReceiptModal;
+    window.downloadJsonBackup = downloadJsonBackup;
+
+    // Launch local memory
+    loadLocalCache();
+
+</script>
+</body>
+</html>
